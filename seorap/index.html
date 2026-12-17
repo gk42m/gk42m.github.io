@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="3eYyd4LiW7dmRpIn3VBGT5A26lfMxEqb6Gdr5sl-VWY" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>서랍 — 내가 만든 앱, 내 Drive</title>
+<meta name="description" content="서랍(Seorap) — 내가 만든 Android 앱을 내 Google Drive 에서 꺼내 설치·업데이트하는 개인 앱 스토어">
+<style>
+  :root { --bg:#F5F3EE; --card:#FFFEFB; --ink:#181A20; --muted:#6B7180; --line:#E4E0D7; --accent:#1B8A5A; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0F1116; --card:#1B2029; --ink:#ECE9E2; --muted:#8D93A1; --line:#272C38; --accent:#3ECF8E; } }
+  html,body { margin:0; background:var(--bg); color:var(--ink); font: 16px/1.65 -apple-system, "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+  main { max-width: 640px; margin: 0 auto; padding: 72px 20px 64px; text-align: center; }
+  .mark { width: 96px; height: 96px; }
+  h1 { font-size: 36px; margin: 20px 0 8px; letter-spacing: -0.5px; }
+  p { color: var(--muted); margin: 6px 0; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 20px 24px; margin: 36px auto 0; text-align: left; }
+  .card h2 { font-size: 16px; margin: 0 0 8px; }
+  .card li { margin: 4px 0; }
+  a { color: var(--accent); }
+  footer { margin-top: 40px; color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><rect x="22" y="14" width="64" height="26" rx="8" fill="#1B8A5A"/><rect x="14" y="52" width="64" height="26" rx="8" fill="#181A20"/><rect x="47" y="24" width="14" height="6" rx="3" fill="#F1EEE6"/><rect x="39" y="62" width="14" height="6" rx="3" fill="#F1EEE6"/></svg>
+  <h1>서랍</h1>
+  <p>내가 만든 앱을 내 Drive 에서 꺼내 씁니다.</p>
+  <p>Android 개인 앱 스토어 · 서버 없음 · 저장소는 내 Google Drive</p>
+
+  <div class="card">
+    <h2>어떻게 도나</h2>
+    <ul>
+      <li>PC 의 AI 에이전트가 APK 를 내 Google Drive <code>Seorap/</code> 폴더에 올리고 카탈로그를 갱신합니다.</li>
+      <li>폰의 서랍이 카탈로그를 읽어 설치·업데이트를 보여 주고, 한 번 누르면 설치합니다.</li>
+      <li>피드백 탭에 적으면 PC 의 에이전트가 받아 고치고, 올라오면 알려 줍니다.</li>
+      <li>Drive 권한은 <code>drive.file</code> 하나 — 서랍이 만든 파일만 봅니다.</li>
+    </ul>
+  </div>
+
+  <footer><a href="privacy/">개인정보처리방침</a> · 문의 <a href="mailto:seukkang@gmail.com">seukkang@gmail.com</a></footer>
+</main>
+</body>
+</html>

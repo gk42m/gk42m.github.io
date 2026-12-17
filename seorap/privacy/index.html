@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="3eYyd4LiW7dmRpIn3VBGT5A26lfMxEqb6Gdr5sl-VWY" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>서랍 개인정보처리방침</title>
+<meta name="description" content="서랍(Seorap) — 내가 만든 Android 앱을 내 Google Drive 에서 꺼내 설치하는 개인용 앱의 개인정보처리방침">
+<style>
+  :root { --bg:#F5F3EE; --card:#FFFEFB; --ink:#181A20; --muted:#6B7180; --line:#E4E0D7; --accent:#1B8A5A; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0F1116; --card:#1B2029; --ink:#ECE9E2; --muted:#8D93A1; --line:#272C38; --accent:#3ECF8E; } }
+  html,body { margin:0; background:var(--bg); color:var(--ink); font: 16px/1.65 -apple-system, "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 40px 20px 64px; }
+  h1 { font-size: 28px; margin: 0 0 4px; }
+  .meta { color: var(--muted); font-size: 14px; margin-bottom: 28px; }
+  h2 { font-size: 18px; margin: 32px 0 10px; }
+  p, li { margin: 8px 0; }
+  table { width:100%; border-collapse: collapse; background: var(--card); border-radius: 12px; overflow: hidden; font-size: 15px; }
+  th, td { text-align:left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; }
+  code { background: var(--card); padding: 1px 6px; border-radius: 6px; font-size: 14px; }
+  a { color: var(--accent); }
+  .mark { display:inline-block; width: 28px; height: 28px; vertical-align: -6px; margin-right: 8px; }
+  footer { margin-top: 48px; color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <h1><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><rect x="22" y="14" width="64" height="26" rx="8" fill="#1B8A5A"/><rect x="14" y="52" width="64" height="26" rx="8" fill="#181A20"/><rect x="47" y="24" width="14" height="6" rx="3" fill="#F1EEE6"/><rect x="39" y="62" width="14" height="6" rx="3" fill="#F1EEE6"/></svg>서랍 개인정보처리방침</h1>
+  <div class="meta">최종 수정: 2026-09-18 · 앱 이름 서랍(Seorap) · 패키지 <code>com.gk42m.seorap</code></div>
+
+  <p><strong>서랍</strong>은 개발자 본인이 만든 Android 앱을 본인의 Google Drive 에서 꺼내 설치하는 개인용 앱입니다.
+  서랍에는 서버가 없습니다. 모든 데이터는 사용자의 기기와 사용자의 Google Drive 안에만 있습니다.</p>
+
+  <h2>앱이 접근하는 정보</h2>
+  <table>
+    <tr><th>정보</th><th>용도</th><th>저장 위치</th></tr>
+    <tr><td>Google 계정의 이메일·이름·프로필 사진</td><td>로그인한 계정을 화면에 표시</td><td>기기 메모리 (앱 종료 시 사라짐)</td></tr>
+    <tr><td>Google Drive 파일 중 <strong>서랍(및 같은 Google Cloud 프로젝트의 배포 스크립트)이 만든 파일</strong></td><td>앱 카탈로그(<code>index.json</code>)·아이콘·APK 읽기, 피드백 글·스크린샷 쓰기</td><td>사용자의 Google Drive (<code>Seorap/</code> 폴더)</td></tr>
+    <tr><td>기기에 설치된 앱의 패키지명·버전·서명 인증서 지문</td><td>카탈로그의 앱이 설치돼 있는지, 업데이트가 필요한지 판정</td><td>기기 메모리</td></tr>
+    <tr><td>내려받은 APK, 아이콘, 마지막 카탈로그·피드백 목록</td><td>재설치·오프라인 표시</td><td>기기의 앱 캐시 폴더</td></tr>
+    <tr><td>사용자가 직접 적은 피드백(글·스크린샷)과 기기 정보(앱 버전·Android 버전)</td><td>개발자 본인의 PC 가 읽어 앱을 고치고 배포 결과를 기록</td><td>사용자의 Google Drive (<code>Seorap/feedback/</code>)</td></tr>
+    <tr><td>Firebase Cloud Messaging 기기 토큰(토픽 구독)</td><td>배포·피드백 처리 알림 수신</td><td>Google(Firebase) 인프라 — 개발자는 토큰을 보관하지 않음</td></tr>
+  </table>
+
+  <p>Google Drive 권한은 <code>https://www.googleapis.com/auth/drive.file</code> 하나만 요청합니다. 이 권한은 <strong>이 앱이 만든 파일</strong>에만
+  접근할 수 있고, 사용자의 다른 Drive 파일은 읽을 수도 볼 수도 없습니다.</p>
+
+  <h2>하지 않는 것</h2>
+  <ul>
+    <li>어떤 정보도 개발자나 제3자의 서버로 보내지 않습니다. 피드백은 사용자 자신의 Drive 에만 저장됩니다.</li>
+    <li>분석·광고·크래시 리포트 SDK 를 포함하지 않습니다. Firebase 는 알림(FCM)에만 씁니다.</li>
+    <li>계정 정보나 Drive 내용을 기기 밖에 저장하지 않습니다.</li>
+  </ul>
+
+  <h2>삭제</h2>
+  <ul>
+    <li>앱 안 <strong>설정 → 로그아웃</strong>으로 계정 연결을 끊을 수 있습니다.</li>
+    <li><strong>설정 → 받은 설치 파일 → 비우기</strong>로 캐시를 지울 수 있습니다. 앱을 삭제하면 캐시와 알림 구독도 함께 사라집니다.</li>
+    <li>Google 계정의 <a href="https://myaccount.google.com/permissions">연결된 앱 관리</a>에서 "서랍"의 접근 권한을 언제든 철회할 수 있습니다.</li>
+    <li>Drive 의 <code>Seorap/</code> 폴더는 사용자의 파일이므로 Drive 에서 직접 삭제하면 됩니다.</li>
+  </ul>
+
+  <h2>문의</h2>
+  <p><a href="mailto:seukkang@gmail.com">seukkang@gmail.com</a></p>
+
+  <footer>서랍 홈페이지: <a href="https://gk42m.github.io/seorap/">gk42m.github.io/seorap</a></footer>
+</main>
+</body>
+</html>
