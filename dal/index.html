@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta property="og:title" content="달력에 넣을 날이 왔습니다"><meta property="og:description" content="누르고 「달력에 넣기」를 한 번 더 눌러 주세요.">
+<title>큰글씨 달력</title>
+<style>
+/* 벽달력 한 장: 위의 초록 철, 아래의 흰 종이 */
+*{box-sizing:border-box;margin:0}body{background:#fffdf6;color:#16140f;font:700 22px/1.5 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all}
+header{background:#1f5c43;color:#fffdf6;font-size:24px;font-weight:800;padding:20px}main{max-width:560px;margin:0 auto;padding:26px 20px 40px}h1{font-size:34px;line-height:1.3;font-weight:800;margin-bottom:18px}
+article{background:#ffd84a;border-radius:14px;padding:16px 18px;margin-bottom:14px;overflow-wrap:anywhere}article b{display:block;font-size:30px;font-weight:800;line-height:1.3}
+a{display:block;text-align:center;text-decoration:none;border-radius:12px;padding:18px;font-size:24px;font-weight:800;margin-top:12px}#in{background:#1f5c43;color:#fffdf6}#get{border:2px solid #1f5c43;color:#1f5c43}p{font-size:19px;font-weight:500;color:#55504a;margin-top:18px}[hidden]{display:none}
+</style></head><body>
+<header>큰글씨 달력</header>
+<main><h1 id="t">달력에 넣을 날이 왔습니다</h1><div id="l"></div>
+<a id="in" hidden>달력에 넣기</a>
+<a id="get" hidden href="https://play.google.com/store/apps/details?id=com.gk42m.byeokdal">앱이 없으면 여기</a>
+<p id="n"></p>
+<noscript><p>이 쪽을 보려면 자바스크립트를 켜야 합니다.</p></noscript></main>
+<script>
+// 내용은 주소의 # 뒤에만 있어 어디로도 보내지지 않는다. 이 쪽은 읽어서 보여 주고 앱에 건네기만 한다.
+(function(){
+  var $=function(i){return document.getElementById(i)},p=location.hash.slice(1),bad=function(){$('t').textContent='읽을 수 없는 글입니다';$('n').textContent='글이 잘렸을 수 있습니다. 보낸 분께 다시 보내 달라고 해 주세요.'};
+  if(p.length>3000||!/^1[A-Za-z0-9_-]+$/.test(p))return bad();
+  var rows;try{var b=atob(p.slice(1).replace(/-/g,'+').replace(/_/g,'/')),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);rows=new TextDecoder('utf-8',{fatal:true}).decode(u).split('\n')}catch(e){return bad()}
+  if(rows.length>20)return bad();
+  var box=document.createDocumentFragment();
+  for(var r of rows){var c=r.split('|');if(c.length!==10||!/^[0-9a-z]{6}$/.test(c[0])||!/^\d{1,4}$/.test(c[4])||!/^\d{1,2}$/.test(c[5])||!/^\d{1,2}$/.test(c[6])||!/^(([01]\d|2[0-3]):[0-5]\d)?$/.test(c[7])||!c[8]||c[8].length>40||c[9].length>20)return bad();
+    var a=document.createElement('article'),n=document.createElement('b'),w=document.createElement('div'),h=+c[7].slice(0,2),m=+c[7].slice(3);n.textContent=c[8];
+    w.textContent=(c[2]==='e'?'해마다 '+(c[1]==='m'?'음력 ':'양력 '):c[4]+'년 '+(c[1]==='m'?'음력 '+(c[3]==='p'?'윤':''):''))+c[5]+'월 '+c[6]+'일'+(c[7]?' '+(h<12?'오전 ':'오후 ')+(h%12||12)+'시'+(m?' '+m+'분':''):'');a.append(n,w);
+    if(c[9]){var f=document.createElement('div');f.textContent='보낸 사람: '+c[9];a.append(f)}box.append(a)}
+  $('l').append(box);
+  if(/android/i.test(navigator.userAgent)){var q=$('in');q.href='intent://add/'+p+'#Intent;scheme=byeokdal;package=com.gk42m.byeokdal;end';q.hidden=false;$('get').hidden=false;$('n').textContent='앱을 처음 깔았다면, 깐 다음 받은 글을 한 번 더 눌러 주세요.'}
+  else $('n').textContent='안드로이드 폰에서 열면 달력에 넣을 수 있습니다.';
+})();
+</script></body></html>

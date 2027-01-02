@@ -1,0 +1,6 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {"namespace": "android_app", "package_name": "com.gk42m.byeokdal", "sha256_cert_fingerprints": ["5E:DF:A9:50:2B:8E:6F:1E:FD:D5:EE:B1:A6:9C:D7:1F:BF:AA:F7:35:27:90:81:C7:37:7E:A9:6A:BF:24:BF:6E"]}
+  }
+]
